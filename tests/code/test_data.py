@@ -40,6 +40,9 @@ def test_stratify_split():
         ("hi", [], "hi"),
         ("hi you", ["you"], "hi"),
         ("hi yous", ["you"], "hi yous"),
+        ("See https://example.org/the/demo?x=1#part now", ["the"], "see now"),
+        ("HTTP://example.org and https://example.org/docs", ["and"], ""),
+        ("HTTPClient handles HTTPS requests", [], "httpclient handles https requests"),
     ],
 )
 def test_clean_text(text, sw, clean_text):
