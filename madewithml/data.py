@@ -86,6 +86,7 @@ def clean_text(text: str, stopwords: List = STOPWORDS) -> str:
     """
     # Lower
     text = text.lower()
+    text = re.sub(r"\bhttps?://\S+", " ", text)  # remove links before splitting punctuation
 
     # Remove stopwords
     pattern = re.compile(r"\b(" + r"|".join(stopwords) + r")\b\s*")
@@ -96,7 +97,6 @@ def clean_text(text: str, stopwords: List = STOPWORDS) -> str:
     text = re.sub("[^A-Za-z0-9]+", " ", text)  # remove non alphanumeric chars
     text = re.sub(" +", " ", text)  # remove multiple spaces
     text = text.strip()  # strip white space at the ends
-    text = re.sub(r"http\S+", "", text)  # remove links
 
     return text
 
