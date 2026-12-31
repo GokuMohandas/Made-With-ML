@@ -52,7 +52,7 @@ def get_per_class_metrics(y_true: np.ndarray, y_pred: np.ndarray, class_to_index
         Dict: per class metrics.
     """
     per_class_metrics = {}
-    metrics = precision_recall_fscore_support(y_true, y_pred, average=None)
+    metrics = precision_recall_fscore_support(y_true, y_pred, labels=list(class_to_index.values()), average=None, zero_division=0)
     for i, _class in enumerate(class_to_index):
         per_class_metrics[_class] = {
             "precision": metrics[0][i],
